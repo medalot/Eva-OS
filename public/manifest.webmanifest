@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "Eva OS — Adaptive AI Operating System",
+  "short_name": "Eva OS",
+  "description": "Self-deploying, hardware-adaptive AI operating system console with USB seed & boot builder.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B1017",
+  "background_color": "#0B1017",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

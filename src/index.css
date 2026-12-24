@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Signature Windows 11-inspired soft bloom Mica desktop wallpaper */
+.win11-wallpaper {
+  background-color: #dbe7f5;
+  background-image:
+    radial-gradient(ellipse 68% 60% at 52% 48%, rgba(56, 130, 246, 0.34) 0%, rgba(56, 130, 246, 0.08) 48%, transparent 74%),
+    radial-gradient(ellipse 52% 48% at 44% 58%, rgba(14, 165, 233, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 62% 50% at 62% 38%, rgba(99, 102, 241, 0.16) 0%, transparent 70%),
+    radial-gradient(circle at 18% 85%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+    linear-gradient(155deg, #eaf1fa 0%, #d2e2f6 42%, #c7dcf3 100%);
+}
+
+.dark .win11-wallpaper {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(ellipse 62% 56% at 52% 50%, rgba(37, 99, 235, 0.34) 0%, rgba(29, 78, 216, 0.12) 48%, transparent 75%),
+    radial-gradient(ellipse 48% 42% at 42% 60%, rgba(14, 116, 144, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 54% 48% at 60% 38%, rgba(79, 70, 229, 0.18) 0%, transparent 72%),
+    linear-gradient(160deg, #090e1a 0%, #0f1b2d 48%, #0a101d 100%);
+}
+
+/* Custom Windows 11-inspired bloom petal silhouette (pure CSS geometry) */
+.win11-bloom-petal {
+  position: absolute;
+  border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+/* Frosted Mica & Acrylic surfaces */
+.mica-window {
+  background: rgba(247, 250, 254, 0.90);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+}
+
+.dark .mica-window {
+  background: rgba(22, 29, 41, 0.88);
+  backdrop-filter: blur(28px) saturate(130%);
+  -webkit-backdrop-filter: blur(28px) saturate(130%);
+}
+
+.mica-bar {
+  background: rgba(243, 247, 252, 0.78);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+
+.dark .mica-bar {
+  background: rgba(18, 24, 34, 0.78);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+/* Custom subtle scrollbars for dense console panes */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.30);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.50);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Unified Touchscreen & Mouse Input Ergonomics */
+@layer base {
+  html, body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button, a, input, select, textarea, [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+html[data-eva-input="touch"] .eva-win-ctrl {
+  width: 2.75rem;
+  height: 2.5rem;
+}
+
+html[data-eva-input="touch"] .eva-taskbar-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+html[data-eva-input="touch"] .eva-keypad-key {
+  min-height: 3rem;
+  font-size: 1rem;
+}
+
+html[data-eva-input="touch"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+

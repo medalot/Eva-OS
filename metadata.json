@@ -1,0 +1,6 @@
+{
+  "name": "Strata OS",
+  "description": "A self-installing, hardware-adaptive AI operating system console that boots from a minimal generic image and evolves, updates, and optimizes for any device from Raspberry Pi SBCs to high-end GPU servers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
